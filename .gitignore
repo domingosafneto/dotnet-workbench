@@ -6,3 +6,6 @@ obj/
 TestResults/
 tools/saida/
 tools/lotes/
+
+# Arquivos de backup do PL/SQL Developer
+*.~sql
