@@ -1,0 +1,14 @@
+CH-01 — "A guia não bate com as notas"
+Contribuinte abriu reclamação na ouvidoria: somou o ISS de todas as notas de setembro/2026 e o total não confere com a guia; a diferença é de alguns centavos. A fiscalização diz que não é o primeiro caso e quer três respostas: o erro está nas notas ou na guia? Desde quando acontece? Quantos contribuintes foram afetados, e em quanto?
+
+Caso reportado: prestador de inscrição municipal 10000001, competência 09/2026.
+
+
+-- -----------------------------------------------------------------------------
+- O erro está na formação da guia
+
+- com relação ao PR #118, se a alteração no item do chamado for com o objetivo de resolvê-lo, não é necessário.
+
+- primeira observação é que no código vb, devemos manter o decimal. a conversão para double é desnecessária
+
+
