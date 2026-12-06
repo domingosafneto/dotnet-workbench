@@ -49,7 +49,7 @@ from guias
 where prestador_id = 1
   and competencia = date '2026-09-01';
   
--- ch-01 - comprovação da divergência entre guia e notas
+-- comprovação da divergência entre guia e notas
 select g.prestador_id,
        g.competencia,
        g.valor_iss as valor_guia,
@@ -194,5 +194,67 @@ group by situacao
 order by situacao;
 
 
-  
+ -- abrangencia historica da auditoria
+select min(competencia) as primeira_competencia,
+       max(competencia) as ultima_competencia,
+       count(*) as quantidade_guias,
+       sum(case when competencia < date '2026-01-01' then 1 else 0 end) as guias_anteriores_2026
+from guias; 
+
+
+-- guias abertas antes da correcao
+select g.id,
+       g.prestador_id,
+       g.competencia,
+       g.situacao,
+       g.dt_atualizacao,
+       g.valor_iss as valor_guia,
+       nvl(sum(n.valor_iss), 0) as valor_correto,
+       g.valor_iss - nvl(sum(n.valor_iss), 0) as diferenca
+from guias g
+    left join nfse n on n.prestador_id = g.prestador_id
+                    and n.competencia = g.competencia
+                    and n.situacao = 'N'
+                    and n.iss_retido = 'N'
+where g.situacao = 'A'
+group by g.id,
+         g.prestador_id,
+         g.competencia,
+         g.situacao,
+         g.dt_atualizacao,
+         g.valor_iss
+having g.valor_iss <> nvl(sum(n.valor_iss), 0)
+order by g.competencia,
+         g.prestador_id;
+         
+-- Dados antes/depois da correção (migration V002__ch01_corrige_guias_divergentes)
+select *
+from guias
+where id in (3, 8, 50)
+order by competencia,
+         prestador_id;       
+         
+         
+-- comprovacao que nao há mais nenhum registro divergente
+select g.prestador_id,
+       g.competencia,
+       g.situacao,
+       g.valor_iss as valor_guia,
+       nvl(sum(n.valor_iss), 0) as valor_notas,
+       g.valor_iss - nvl(sum(n.valor_iss), 0) as diferenca
+from guias g
+    left join nfse n on n.prestador_id = g.prestador_id
+                    and n.competencia = g.competencia
+                    and n.situacao = 'N'
+                    and n.iss_retido = 'N'
+group by g.prestador_id,
+         g.competencia,
+         g.situacao,
+         g.valor_iss
+having g.valor_iss <> nvl(sum(n.valor_iss), 0)
+order by g.competencia,
+         g.prestador_id;           
+
+
+
 
