@@ -1,0 +1,6 @@
+CH-05 — "Cancelei a nota e a guia continua cobrando"
+O contribuinte cancelou uma NFS-e dentro do prazo e o portal mostra a nota como cancelada, mas a guia da competência continua cobrando o valor dela. No dia seguinte, depois de emitir outra nota, a guia "se corrigiu sozinha". Hoje o atendimento orienta: "espere emitir a próxima nota".
+
+-- ------------------------------------
+
+- a tabela de nota fiscal possui uma trigger que tem uma transação isolada (e diferente) da transacao da package. então quando é disparado o recálculo, a transação isolada da trigger ainda enxerga a situação da nfs como "N", pois a transação "principal" da rotina de cancelamento ainda não foi comitada, tendo o valor anterior visível para o gatilhoi 
