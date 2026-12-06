@@ -4,7 +4,7 @@ set -e
 export NLS_LANG=.AL32UTF8
 CONN="NFSE_OWNER/${APP_USER_PASSWORD}@//localhost:1521/FREEPDB1"
 INICIO=$(date +%s)
-for f in 01_schema 02_pkg_guia 03_pkg_nfse 04_triggers 05_seed_base 06_seed_volume; do
+for f in 01_schema 02_pkg_guia 03_pkg_nfse 04_triggers 05_seed_base 06_seed_volume migrations/V001__ch01_corrige_calculo_guia migrations/V002__ch01_corrige_guias_divergentes; do
     echo "[init] $f.sql"
     sqlplus -s -L "$CONN" @/opt/nfse/db/$f.sql
 done
