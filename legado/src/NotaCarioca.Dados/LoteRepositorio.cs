@@ -63,6 +63,17 @@ namespace NotaCarioca.Dados
                 OracleHelper.P("prot", protocolo));
         }
 
+        public bool TentarReservarLote(string protocolo)
+        {
+            string sql = "UPDATE LOTES_RPS SET SITUACAO = 2 " +
+                         "WHERE PROTOCOLO = :prot AND SITUACAO = 1";
+
+            int linhasAfetadas = OracleHelper.ExecuteNonQuery(sql,
+                OracleHelper.P("prot", protocolo));
+
+            return linhasAfetadas == 1;
+        }
+
         public void AtualizarSituacao(string protocolo, int situacao) 
         {
             // método sem garantia de exclusividade de processamento

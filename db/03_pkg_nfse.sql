@@ -43,9 +43,17 @@ CREATE OR REPLACE PACKAGE BODY PKG_NFSE AS
                          o_numero         OUT NUMBER,
                          o_codigo_verificacao OUT VARCHAR2) IS
         v_numero NUMBER;
+        v_prestador_id NUMBER;
     BEGIN
+        -- serializa num. das notas por prestador
+        SELECT ID
+          INTO v_prestador_id
+          FROM CONTRIBUINTES
+        WHERE ID = p_prestador_id
+           FOR UPDATE;      
+    
         -- numeracao sequencial por prestador, sem buracos (exigencia fiscal)
-        SELECT NVL(MAX(NUMERO), 0) + 1
+        SELECT NVL(MAX(NUMERO), 0) + 1 
           INTO v_numero
           FROM NFSE
          WHERE PRESTADOR_ID = p_prestador_id;
