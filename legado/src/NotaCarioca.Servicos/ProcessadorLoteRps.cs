@@ -26,7 +26,7 @@ namespace NotaCarioca.Servicos
             List<string> pendentes = _lotes.ObterPendentes();
             if (pendentes.Count == 0) return;
 
-            Thread[] threads = new Thread[pendentes.Count];
+            Thread[] threads = new Thread[pendentes.Count]; // processamento paralelo, sem impedir outra execução do agendaddor
             for (int i = 0; i < pendentes.Count; i++)
             {
                 string protocolo = pendentes[i];
@@ -54,7 +54,7 @@ namespace NotaCarioca.Servicos
         {
             DateTime inicio = DateTime.Now;
             string xml = _lotes.ObterXml(protocolo);
-            _lotes.AtualizarSituacao(protocolo, 2);
+            _lotes.AtualizarSituacao(protocolo, 2); // altera situação do lote sem garantia de exclusividade, podendo ter o valor a atualizar ser sobreposto por outro agendador em execução
 
             XmlDocument doc = new XmlDocument();
             doc.LoadXml(xml);
@@ -129,7 +129,8 @@ namespace NotaCarioca.Servicos
 
             try
             {
-                using (OracleTransaction tx = conn.BeginTransaction())
+                // a atomicidade da transacao nao garante a integridade dos dados, outra thread pode estar usan do esse bloco de codigo
+                using (OracleTransaction tx = conn.BeginTransaction()) 
                 {
                     if (!_rps.Existe(conn, tx, prestadorId, rps.Serie, rps.Numero))
                     {

@@ -1,0 +1,6 @@
+CH-02 — "ORA-00001 e nota em duplicidade no fechamento do mês"
+Nos últimos dias do mês, quando os grandes emissores mandam lotes grandes, aparece ORA-00001 no log do processamento de lotes. Um contribuinte reclamou que um mesmo RPS gerou duas NFS-e e outro diz que o retorno do lote "veio faltando RPS". Com lote pequeno, ninguém conseguiu reproduzir.
+
+-- 
+
+

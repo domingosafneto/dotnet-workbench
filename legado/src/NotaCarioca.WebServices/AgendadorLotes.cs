@@ -11,7 +11,7 @@ namespace NotaCarioca.WebServices
 
         public static void Iniciar()
         {
-            _timer = new Timer(Tick, null, 2000, 2000);
+            _timer = new Timer(Tick, null, 2000, 2000); // possibilidade de sobreposição de execuções, pode gerar notas com mesmo numero pro mesmo prestador
         }
 
         private static void Tick(object state)

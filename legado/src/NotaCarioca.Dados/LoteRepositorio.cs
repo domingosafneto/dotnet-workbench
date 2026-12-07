@@ -36,8 +36,10 @@ namespace NotaCarioca.Dados
         public List<string> ObterPendentes()
         {
             List<string> lista = new List<string>();
+            
+            // lotes consultados sem serem exclusivamente reservados, podendo ter um valor do campo "SITUACAO" alterado e esperando commit
             DataTable dt = OracleHelper.ExecuteDataTable(
-                "SELECT PROTOCOLO FROM LOTES_RPS WHERE SITUACAO = 1 ORDER BY DT_RECEBIMENTO, PROTOCOLO");
+                "SELECT PROTOCOLO FROM LOTES_RPS WHERE SITUACAO = 1 ORDER BY DT_RECEBIMENTO, PROTOCOLO"); 
             foreach (DataRow r in dt.Rows)
             {
                 lista.Add(Convert.ToString(r["PROTOCOLO"]));
@@ -61,9 +63,12 @@ namespace NotaCarioca.Dados
                 OracleHelper.P("prot", protocolo));
         }
 
-        public void AtualizarSituacao(string protocolo, int situacao)
+        public void AtualizarSituacao(string protocolo, int situacao) 
         {
-            string sql = "UPDATE LOTES_RPS SET SITUACAO = :sit WHERE PROTOCOLO = :prot";
+            // método sem garantia de exclusividade de processamento
+            // update tb não tem um "where" verificando a situação anterior do lote 
+
+            string sql = "UPDATE LOTES_RPS SET SITUACAO = :sit WHERE PROTOCOLO = :prot";  
             if (situacao >= 3)
                 sql = "UPDATE LOTES_RPS SET SITUACAO = :sit, DT_PROCESSAMENTO = SYSDATE WHERE PROTOCOLO = :prot";
             OracleHelper.ExecuteNonQuery(sql,
